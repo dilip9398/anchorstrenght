@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Calculators - Anchor Strength Gym</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        :root {
+            --primary-red: #e63946;
+            --dark-red: #d62828;
+            --black: #1d1d1d;
+            --light-gray: #f8f9fa;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(29, 29, 29, 0.95);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 2rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        /* Calculator Hero Section */
+        .calculator-hero {
+            height: 60vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .calculator-hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .calculator-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .calculator-hero p {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            color: #ddd;
+        }
+
+        /* Calculator Main Content */
+        .calculator-main {
+            padding: 100px 0;
+            background-color: var(--black);
+        }
+
+        .calculators-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 50px;
+            margin-top: 50px;
+        }
+
+        .calculator-card {
+            background-color: #1a1a1a;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            transition: all 0.3s;
+        }
+
+        .calculator-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(230, 57, 70, 0.3);
+        }
+
+        .calculator-icon {
+            font-size: 3rem;
+            color: var(--primary-red);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .calculator-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .calculator-description {
+            color: #ccc;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #ddd;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: #292929;
+            border: 1px solid #444;
+            border-radius: 5px;
+            color: var(--white);
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-red);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .calculate-btn {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .calculate-btn:hover {
+            background-color: var(--dark-red);
+        }
+
+        .result-container {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #292929;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary-red);
+            text-align: center;
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .result-category {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .result-description {
+            color: #ccc;
+            text-align: center;
+        }
+
+        .bmi-categories {
+            margin-top: 20px;
+        }
+
+        .bmi-category-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .bmi-category-item:last-child {
+            border-bottom: none;
+        }
+
+        .bmi-category-name {
+            font-weight: 600;
+        }
+
+        .bmi-category-range {
+            color: #888;
+        }
+
+        .calorie-breakdown {
+            margin-top: 20px;
+        }
+
+        .calorie-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .calorie-item:last-child {
+            border-bottom: none;
+        }
+
+        .calorie-name {
+            font-weight: 600;
+        }
+
+        .calorie-value {
+            color: var(--primary-red);
+            font-weight: bold;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary-red);
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-red);
+        }
+
+        .footer-column p {
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #292929;
+            color: var(--white);
+            border-radius: 50%;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Responsive */
+        .mobile-menu {
+            display: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu i {
+            font-size: 1.8rem;
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+            }
+
+            nav ul {
+                flex-direction: column;
+                margin-top: 20px;
+                width: 100%;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .calculator-hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .calculators-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+            }
+
+            nav.active {
+                display: block;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-anchor"></i>
+                Anchor Strength
+            </a>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="index.html#gallery">Gallery</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#services">Services</a></li>
+                    <li><a href="index.html#location">Location</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="calculators.html" class="active">Calculators</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Calculator Hero Section -->
+    <section class="calculator-hero">
+        <div class="calculator-hero-content">
+            <h1>Health Calculators</h1>
+            <p>Track your fitness progress with our BMI and daily calorie intake calculators</p>
+        </div>
+    </section>
+
+    <!-- Calculator Main Content -->
+    <section class="calculator-main">
+        <div class="container">
+            <div class="calculators-grid">
+                <!-- BMI Calculator -->
+                <div class="calculator-card">
+                    <div class="calculator-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h2 class="calculator-title">BMI Calculator</h2>
+                    <p class="calculator-description">Calculate your Body Mass Index to assess if you're in a healthy
+                        weight range</p>
+
+                    <form id="bmiForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" placeholder="Enter your height" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" placeholder="Enter your weight" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="calculate-btn">Calculate BMI</button>
+                    </form>
+
+                    <div id="bmiResult" class="result-container">
+                        <h3 class="result-title">Your BMI Result</h3>
+                        <div class="result-value" id="bmiValue"></div>
+                        <div class="result-category" id="bmiCategory"></div>
+                        <p class="result-description" id="bmiDescription"></p>
+
+                        <div class="bmi-categories">
+                            <h4 style="color: var(--primary-red); margin-bottom: 10px;">BMI Categories:</h4>
+                            <div class="bmi-category-item">
+                                <span class="bmi-category-name">Underweight</span>
+                                <span class="bmi-category-range">&lt; 18.5</span>
+                            </div>
+                            <div class="bmi-category-item">
+                                <span class="bmi-category-name">Normal weight</span>
+                                <span class="bmi-category-range">18.5 - 24.9</span>
+                            </div>
+                            <div class="bmi-category-item">
+                                <span class="bmi-category-name">Overweight</span>
+                                <span class="bmi-category-range">25 - 29.9</span>
+                            </div>
+                            <div class="bmi-category-item">
+                                <span class="bmi-category-name">Obesity</span>
+                                <span class="bmi-category-range">≥ 30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calorie Calculator -->
+                <div class="calculator-card">
+                    <div class="calculator-icon">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <h2 class="calculator-title">Daily Calorie Calculator</h2>
+                    <p class="calculator-description">Calculate how many calories you should consume daily based on your
+                        goals</p>
+
+                    <form id="calorieForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calorieAge">Age</label>
+                                <input type="number" id="calorieAge" placeholder="Enter your age" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Gender</label>
+                                <select id="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="calorieHeight">Height (cm)</label>
+                                <input type="number" id="calorieHeight" placeholder="Enter your height" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="calorieWeight">Weight (kg)</label>
+                                <input type="number" id="calorieWeight" placeholder="Enter your weight" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="activity">Activity Level</label>
+                            <select id="activity" required>
+                                <option value="">Select activity level</option>
+                                <option value="1.2">Sedentary (little or no exercise)</option>
+                                <option value="1.375">Light (exercise 1-3 days/week)</option>
+                                <option value="1.55">Moderate (exercise 3-5 days/week)</option>
+                                <option value="1.725">Active (exercise 6-7 days/week)</option>
+                                <option value="1.9">Very Active (hard exercise daily)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="goal">Fitness Goal</label>
+                            <select id="goal" required>
+                                <option value="">Select your goal</option>
+                                <option value="lose">Lose Weight</option>
+                                <option value="maintain">Maintain Weight</option>
+                                <option value="gain">Gain Weight</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="calculate-btn">Calculate Calories</button>
+                    </form>
+
+                    <div id="calorieResult" class="result-container">
+                        <h3 class="result-title">Your Daily Calorie Needs</h3>
+                        <div class="result-value" id="calorieValue"></div>
+                        <p class="result-description" id="calorieDescription"></p>
+
+                        <div class="calorie-breakdown">
+                            <h4 style="color: var(--primary-red); margin-bottom: 10px;">Macronutrient Distribution:</h4>
+                            <div class="calorie-item">
+                                <span class="calorie-name">Protein (30%)</span>
+                                <span class="calorie-value" id="proteinCalories"></span>
+                            </div>
+                            <div class="calorie-item">
+                                <span class="calorie-name">Carbs (50%)</span>
+                                <span class="calorie-value" id="carbsCalories"></span>
+                            </div>
+                            <div class="calorie-item">
+                                <span class="calorie-name">Fats (20%)</span>
+                                <span class="calorie-value" id="fatsCalories"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Anchor Strength</h3>
+                    <p>Building stronger bodies and minds since 2015. Join our community today and start your fitness
+                        journey with us.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#gallery">Gallery</a></li>
+                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="index.html#location">Location</a></li>
+                        <li><a href="index.html#contact">Contact</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="calculators.html">Calculators</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Our Services</h3>
+                    <ul>
+                        <li><a href="#">Strength Training</a></li>
+                        <li><a href="#">Cardio Workouts</a></li>
+                        <li><a href="#">Personal Training</a></li>
+                        <li><a href="#">Group Classes</a></li>
+                        <li><a href="#">Nutrition Plans</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Fitness Street, New York, NY 10001</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@anchorstrength.com</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Anchor Strength Gym. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function () {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // BMI Calculator
+        document.getElementById('bmiForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+
+            if (height && weight) {
+                // Calculate BMI: weight (kg) / (height (m))^2
+                const heightInMeters = height / 100;
+                const bmi = weight / (heightInMeters * heightInMeters);
+
+                // Determine BMI category
+                let category, description;
+                if (bmi < 18.5) {
+                    category = "Underweight";
+                    description = "You may need to gain some weight. Consider consulting with a healthcare provider for personalized advice.";
+                } else if (bmi < 25) {
+                    category = "Normal weight";
+                    description = "Great job! You're in the healthy weight range. Maintain your current lifestyle with regular exercise and balanced nutrition.";
+                } else if (bmi < 30) {
+                    category = "Overweight";
+                    description = "Consider adopting healthier eating habits and increasing physical activity. Small changes can make a big difference.";
+                } else {
+                    category = "Obesity";
+                    description = "It's recommended to consult with a healthcare provider for a comprehensive weight management plan.";
+                }
+
+                // Display results
+                document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+                document.getElementById('bmiCategory').textContent = category;
+                document.getElementById('bmiDescription').textContent = description;
+                document.getElementById('bmiResult').classList.add('show');
+            }
+        });
+
+        // Calorie Calculator
+        document.getElementById('calorieForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const age = parseInt(document.getElementById('calorieAge').value);
+            const gender = document.getElementById('gender').value;
+            const height = parseFloat(document.getElementById('calorieHeight').value);
+            const weight = parseFloat(document.getElementById('calorieWeight').value);
+            const activity = parseFloat(document.getElementById('activity').value);
+            const goal = document.getElementById('goal').value;
+
+            if (age && gender && height && weight && activity && goal) {
+                // Calculate BMR using Mifflin-St Jeor Equation
+                let bmr;
+                if (gender === 'male') {
+                    bmr = 10 * weight + 6.25 * height - 5 * age + 5;
+                } else {
+                    bmr = 10 * weight + 6.25 * height - 5 * age - 161;
+                }
+
+                // Calculate TDEE (Total Daily Energy Expenditure)
+                let tdee = bmr * activity;
+
+                // Adjust calories based on goal
+                let targetCalories;
+                let description;
+                if (goal === 'lose') {
+                    targetCalories = tdee - 500; // 500 calorie deficit for ~1lb weight loss per week
+                    description = "To lose weight safely, aim for a calorie deficit of 500 calories per day. This should result in approximately 1 pound of weight loss per week.";
+                } else if (goal === 'gain') {
+                    targetCalories = tdee + 500; // 500 calorie surplus for weight gain
+                    description = "To gain weight, aim for a calorie surplus of 500 calories per day. Combine with strength training for muscle growth.";
+                } else {
+                    targetCalories = tdee;
+                    description = "To maintain your current weight, consume this amount of calories daily while maintaining your current activity level.";
+                }
+
+                // Calculate macronutrient distribution
+                const proteinCalories = Math.round(targetCalories * 0.3);
+                const carbsCalories = Math.round(targetCalories * 0.5);
+                const fatsCalories = Math.round(targetCalories * 0.2);
+
+                // Display results
+                document.getElementById('calorieValue').textContent = Math.round(targetCalories) + " calories/day";
+                document.getElementById('calorieDescription').textContent = description;
+                document.getElementById('proteinCalories').textContent = Math.round(proteinCalories / 4) + "g (" + proteinCalories + " cal)";
+                document.getElementById('carbsCalories').textContent = Math.round(carbsCalories / 4) + "g (" + carbsCalories + " cal)";
+                document.getElementById('fatsCalories').textContent = Math.round(fatsCalories / 9) + "g (" + fatsCalories + " cal)";
+                document.getElementById('calorieResult').classList.add('show');
+            }
+        });
+    </script>
+</body>
+
+</html>
